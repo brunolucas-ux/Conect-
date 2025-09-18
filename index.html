@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta+ - Plataforma Colaborativa de Serviços Locais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cabeçalho Fixo -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Conecta+</h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#perfis">Perfis</a></li>
+                    <li><a href="#demandas">Demandas</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#ranking">Ranking</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="cta-btn" onclick="showAuthModal()">Entrar</button>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title fade-in">Conectando você aos melhores serviços locais</h1>
+                    <p class="hero-subtitle">Encontre profissionais qualificados na sua região e ofereça seus serviços para quem precisa.<br>Uma plataforma que conecta pessoas e cria oportunidades.</p>
+                    <button class="hero-cta" onclick="scrollToSection('contato')">Começar Agora</button>
+                </div>
+                <div class="hero-image">
+                    <div class="illustration-placeholder">
+                        <div class="illustration-icon">🤝</div>
+                        <p>Conexões Locais</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Perfis -->
+    <section class="profiles-section" id="perfis">
+        <div class="container">
+            <h2 class="section-title fade-in">Perfis de Usuários</h2>
+            <div class="profile-tabs">
+                <button class="tab-btn active" onclick="switchProfileTab('prestadores')">Prestadores</button>
+                <button class="tab-btn" onclick="switchProfileTab('clientes')">Clientes</button>
+            </div>
+            
+            <!-- Prestadores -->
+            <div class="profile-content" id="prestadores-content">
+                <div class="profiles-grid">
+                    <div class="profile-card fade-in">
+                        <div class="profile-header">
+                            <img src="https://picsum.photos/100/100?random=1" alt="Foto do Prestador" class="profile-photo">
+                            <div class="profile-info">
+                                <h3>Carlos Silva</h3>
+                                <p class="profile-service">Eletricista</p>
+                                <div class="profile-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-number">4.8 (42 avaliações)</span>
+                                </div>
+                                <div class="profile-badges">
+                                    <span class="badge">🥇 Primeiro Serviço</span>
+                                    <span class="badge">⭐ 5 Estrelas</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-description">
+                            <p>Eletricista com 10 anos de experiência. Especialista em instalações residenciais e comerciais.</p>
+                        </div>
+                        <div class="profile-portfolio">
+                            <h4>Portfólio</h4>
+                            <div class="portfolio-images">
+                                <img src="https://picsum.photos/80/80?random=10" alt="Trabalho 1">
+                                <img src="https://picsum.photos/80/80?random=11" alt="Trabalho 2">
+                                <img src="https://picsum.photos/80/80?random=12" alt="Trabalho 3">
+                                <img src="https://picsum.photos/80/80?random=13" alt="Trabalho 4">
+                            </div>
+                        </div>
+                        <div class="profile-services">
+                            <h4>Serviços Oferecidos</h4>
+                            <div class="services-list">
+                                <span class="service-item">Instalação Elétrica - R$ 80/hora</span>
+                                <span class="service-item">Manutenção - R$ 60/hora</span>
+                                <span class="service-item">Emergência 24h - R$ 120/hora</span>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn-primary" onclick="openChat('carlos-silva')">💬 Chat</button>
+                            <button class="btn-secondary" onclick="requestService('carlos-silva')">📋 Solicitar</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-card fade-in">
+                        <div class="profile-header">
+                            <img src="https://picsum.photos/100/100?random=2" alt="Foto da Prestadora" class="profile-photo">
+                            <div class="profile-info">
+                                <h3>Ana Santos</h3>
+                                <p class="profile-service">Diarista</p>
+                                <div class="profile-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-number">4.9 (68 avaliações)</span>
+                                </div>
+                                <div class="profile-badges">
+                                    <span class="badge">🎯 10 Serviços</span>
+                                    <span class="badge">⭐ 5 Estrelas</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-description">
+                            <p>Profissional de limpeza residencial com foco em qualidade e pontualidade. Produtos próprios inclusos.</p>
+                        </div>
+                        <div class="profile-portfolio">
+                            <h4>Portfólio</h4>
+                            <div class="portfolio-images">
+                                <img src="https://picsum.photos/80/80?random=20" alt="Trabalho 1">
+                                <img src="https://picsum.photos/80/80?random=21" alt="Trabalho 2">
+                                <img src="https://picsum.photos/80/80?random=22" alt="Trabalho 3">
+                                <img src="https://picsum.photos/80/80?random=23" alt="Trabalho 4">
+                            </div>
+                        </div>
+                        <div class="profile-services">
+                            <h4>Serviços Oferecidos</h4>
+                            <div class="services-list">
+                                <span class="service-item">Limpeza Completa - R$ 25/hora</span>
+                                <span class="service-item">Limpeza Pesada - R$ 35/hora</span>
+                                <span class="service-item">Organização - R$ 30/hora</span>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn-primary" onclick="openChat('ana-santos')">💬 Chat</button>
+                            <button class="btn-secondary" onclick="requestService('ana-santos')">📋 Solicitar</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-card fade-in">
+                        <div class="profile-header">
+                            <img src="https://picsum.photos/100/100?random=3" alt="Foto do Prestador" class="profile-photo">
+                            <div class="profile-info">
+                                <h3>João Oliveira</h3>
+                                <p class="profile-service">Encanador</p>
+                                <div class="profile-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-number">4.6 (35 avaliações)</span>
+                                </div>
+                                <div class="profile-badges">
+                                    <span class="badge">🥇 Primeiro Serviço</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-description">
+                            <p>Encanador especializado em reparos e instalações hidráulicas. Atendimento rápido e eficiente.</p>
+                        </div>
+                        <div class="profile-portfolio">
+                            <h4>Portfólio</h4>
+                            <div class="portfolio-images">
+                                <img src="https://picsum.photos/80/80?random=30" alt="Trabalho 1">
+                                <img src="https://picsum.photos/80/80?random=31" alt="Trabalho 2">
+                                <img src="https://picsum.photos/80/80?random=32" alt="Trabalho 3">
+                                <img src="https://picsum.photos/80/80?random=33" alt="Trabalho 4">
+                            </div>
+                        </div>
+                        <div class="profile-services">
+                            <h4>Serviços Oferecidos</h4>
+                            <div class="services-list">
+                                <span class="service-item">Reparo Vazamentos - R$ 50/hora</span>
+                                <span class="service-item">Instalação - R$ 70/hora</span>
+                                <span class="service-item">Desentupimento - R$ 80/serviço</span>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn-primary" onclick="openChat('joao-oliveira')">💬 Chat</button>
+                            <button class="btn-secondary" onclick="requestService('joao-oliveira')">📋 Solicitar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clientes -->
+            <div class="profile-content" id="clientes-content" style="display: none;">
+                <div class="profiles-grid">
+                    <div class="profile-card fade-in">
+                        <div class="profile-header">
+                            <img src="https://picsum.photos/100/100?random=4" alt="Foto do Cliente" class="profile-photo">
+                            <div class="profile-info">
+                                <h3>Maria Fernanda</h3>
+                                <p class="profile-service">Cliente Premium</p>
+                                <div class="profile-rating">
+                                    <span class="client-status">✅ Verificado</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-description">
+                            <p>Cliente desde 2023. Sempre pontual e educada. Pagamentos em dia.</p>
+                        </div>
+                        <div class="client-history">
+                            <h4>Histórico de Contratações</h4>
+                            <div class="history-list">
+                                <div class="history-item">
+                                    <span class="service-name">Limpeza Residencial</span>
+                                    <span class="service-date">15/08/2024</span>
+                                    <span class="service-rating">★★★★★</span>
+                                </div>
+                                <div class="history-item">
+                                    <span class="service-name">Reparo Elétrico</span>
+                                    <span class="service-date">22/07/2024</span>
+                                    <span class="service-rating">★★★★★</span>
+                                </div>
+                                <div class="history-item">
+                                    <span class="service-name">Jardinagem</span>
+                                    <span class="service-date">10/06/2024</span>
+                                    <span class="service-rating">★★★★☆</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card fade-in">
+                        <div class="profile-header">
+                            <img src="https://picsum.photos/100/100?random=5" alt="Foto do Cliente" class="profile-photo">
+                            <div class="profile-info">
+                                <h3>Roberto Carlos</h3>
+                                <p class="profile-service">Cliente Regular</p>
+                                <div class="profile-rating">
+                                    <span class="client-status">✅ Verificado</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-description">
+                            <p>Empresário local. Sempre solicita serviços para seu escritório e residência.</p>
+                        </div>
+                        <div class="client-history">
+                            <h4>Histórico de Contratações</h4>
+                            <div class="history-list">
+                                <div class="history-item">
+                                    <span class="service-name">Manutenção Predial</span>
+                                    <span class="service-date">28/08/2024</span>
+                                    <span class="service-rating">★★★★★</span>
+                                </div>
+                                <div class="history-item">
+                                    <span class="service-name">Limpeza Escritório</span>
+                                    <span class="service-date">20/08/2024</span>
+                                    <span class="service-rating">★★★★☆</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Demandas -->
+    <section class="demands-section" id="demandas">
+        <div class="container">
+            <h2 class="section-title fade-in">Publicar Demanda</h2>
+            <div class="demands-content">
+                <div class="demand-form-container fade-in">
+                    <form id="demandForm" class="demand-form">
+                        <div class="form-group">
+                            <label for="demand-title">Título do Serviço</label>
+                            <input type="text" id="demand-title" name="title" placeholder="Ex: Troca de resistência de chuveiro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="demand-category">Categoria</label>
+                            <select id="demand-category" name="category" required>
+                                <option value="">Selecione uma categoria</option>
+                                <option value="eletrica">Elétrica</option>
+                                <option value="hidraulica">Hidráulica</option>
+                                <option value="limpeza">Limpeza</option>
+                                <option value="jardinagem">Jardinagem</option>
+                                <option value="pintura">Pintura</option>
+                                <option value="marcenaria">Marcenaria</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="demand-description">Descrição Detalhada</label>
+                            <textarea id="demand-description" name="description" placeholder="Descreva o problema e o que precisa ser feito..." rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="demand-photos">Fotos (até 4 imagens)</label>
+                            <div class="photo-upload-area" onclick="triggerPhotoUpload()">
+                                <div class="upload-placeholder">
+                                    <div class="upload-icon">📷</div>
+                                    <p>Clique para adicionar fotos</p>
+                                    <p class="upload-subtitle">Até 4 imagens (JPG, PNG)</p>
+                                </div>
+                                <div id="photo-previews" class="photo-previews"></div>
+                            </div>
+                            <input type="file" id="demand-photos" multiple accept="image/*" style="display: none;">
+                        </div>
+                        <div class="form-group">
+                            <label for="demand-deadline">Prazo Estimado</label>
+                            <select id="demand-deadline" name="deadline" required>
+                                <option value="">Selecione o prazo</option>
+                                <option value="urgente">Urgente (24h)</option>
+                                <option value="3-dias">Até 3 dias</option>
+                                <option value="1-semana">Até 1 semana</option>
+                                <option value="flexivel">Flexível</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="demand-budget">Orçamento Estimado</label>
+                            <input type="number" id="demand-budget" name="budget" placeholder="Ex: 150" min="0" step="10">
+                            <span class="input-suffix">R$</span>
+                        </div>
+                        <button type="submit" class="btn-publish">📝 Publicar Demanda</button>
+                    </form>
+                </div>
+                
+                <div class="demand-suggestions fade-in">
+                    <h3>Prestadores Sugeridos</h3>
+                    <div id="suggested-providers" class="suggested-providers">
+                        <p class="no-suggestions">Preencha o formulário para ver sugestões de prestadores</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lista de Demandas Publicadas -->
+            <div class="published-demands">
+                <h3 class="section-subtitle fade-in">Demandas Publicadas</h3>
+                <div class="demands-grid">
+                    <div class="demand-card fade-in">
+                        <div class="demand-header">
+                            <h4>Reparo de Torneira da Cozinha</h4>
+                            <span class="demand-category">Hidráulica</span>
+                        </div>
+                        <p class="demand-description">Torneira da cozinha está vazando. Preciso de reparo urgente.</p>
+                        <div class="demand-info">
+                            <span class="demand-deadline">⏰ Urgente (24h)</span>
+                            <span class="demand-budget">💰 R$ 80</span>
+                        </div>
+                        <div class="demand-proposals">
+                            <span class="proposals-count">3 propostas recebidas</span>
+                            <button class="btn-view-proposals">Ver Propostas</button>
+                        </div>
+                    </div>
+
+                    <div class="demand-card fade-in">
+                        <div class="demand-header">
+                            <h4>Limpeza Pós-Obra</h4>
+                            <span class="demand-category">Limpeza</span>
+                        </div>
+                        <p class="demand-description">Apartamento após reforma precisa de limpeza completa.</p>
+                        <div class="demand-info">
+                            <span class="demand-deadline">⏰ Até 3 dias</span>
+                            <span class="demand-budget">💰 R$ 200</span>
+                        </div>
+                        <div class="demand-proposals">
+                            <span class="proposals-count">5 propostas recebidas</span>
+                            <button class="btn-view-proposals">Ver Propostas</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Problema -->
+    <section class="problem-section" id="problema">
+        <div class="container">
+            <h2 class="section-title fade-in">Os Desafios Que Resolvemos</h2>
+            <div class="problem-grid">
+                <div class="problem-card fade-in">
+                    <div class="problem-icon">😰</div>
+                    <h3>Para Clientes</h3>
+                    <p>Dificuldade em encontrar profissionais confiáveis e qualificados na região</p>
+                </div>
+                <div class="problem-card fade-in">
+                    <div class="problem-icon">📱</div>
+                    <h3>Falta de Transparência</h3>
+                    <p>Ausência de avaliações e histórico dos prestadores de serviço</p>
+                </div>
+                <div class="problem-card fade-in">
+                    <div class="problem-icon">💼</div>
+                    <h3>Para Prestadores</h3>
+                    <p>Dificuldade em divulgar serviços e encontrar novos clientes</p>
+                </div>
+                <div class="problem-card fade-in">
+                    <div class="problem-icon">⏰</div>
+                    <h3>Processo Lento</h3>
+                    <p>Comunicação ineficiente entre clientes e prestadores</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Funcionalidades -->
+    <section class="features-section" id="servicos">
+        <div class="container">
+            <h2 class="section-title fade-in">Funcionalidades da Plataforma</h2>
+            <div class="features-grid">
+                <div class="feature-card hover-effect">
+                    <div class="feature-icon">👤</div>
+                    <h3>Cadastro Simplificado</h3>
+                    <p>Registre-se como cliente ou prestador em poucos minutos</p>
+                </div>
+                <div class="feature-card hover-effect">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Perfis Personalizados</h3>
+                    <p>Crie um perfil completo com suas habilidades e experiências</p>
+                </div>
+                <div class="feature-card hover-effect">
+                    <div class="feature-icon">📝</div>
+                    <h3>Publicação de Demandas</h3>
+                    <p>Publique suas necessidades e receba propostas qualificadas</p>
+                </div>
+                <div class="feature-card hover-effect">
+                    <div class="feature-icon">💬</div>
+                    <h3>Chat Interno</h3>
+                    <p>Comunique-se diretamente com clientes e prestadores</p>
+                </div>
+                <div class="feature-card hover-effect">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Sistema de Avaliações</h3>
+                    <p>Avalie e seja avaliado para construir reputação</p>
+                </div>
+                <div class="feature-card hover-effect">
+                    <div class="feature-icon">📊</div>
+                    <h3>Dashboard Completo</h3>
+                    <p>Acompanhe seus projetos, ganhos e estatísticas</p>
+                </div>
+                <div class="feature-card hover-effect">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Gamificação</h3>
+                    <p>Conquiste badges e suba no ranking da sua região</p>
+                </div>
+                <div class="feature-card hover-effect">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Segurança</h3>
+                    <p>Plataforma segura com verificação de identidade</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Como Funciona -->
+    <section class="how-it-works" id="como-funciona">
+        <div class="container">
+            <h2 class="section-title fade-in">Como Funciona</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>Cadastro</h3>
+                        <p>Crie sua conta como cliente ou prestador de serviços</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>Criar Pedido</h3>
+                        <p>Publique sua demanda com detalhes do serviço necessário</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>Match com Prestadores</h3>
+                        <p>Receba propostas de profissionais qualificados</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3>Chat</h3>
+                        <p>Converse diretamente para alinhar detalhes</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <h3>Avaliação</h3>
+                        <p>Avalie o serviço e construa reputação na plataforma</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Dashboard -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="container">
+            <h2 class="section-title fade-in">Dashboards Personalizados</h2>
+            <div class="dashboard-demo">
+                <div class="dashboard-card fade-in">
+                    <h3>Dashboard do Prestador</h3>
+                    <div class="dashboard-content">
+                        <div class="dashboard-stat">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Propostas Recebidas</div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">Contratos Fechados</div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="stat-number">R$ 3.250</div>
+                            <div class="stat-label">Faturamento Estimado</div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="stat-number">4.8⭐</div>
+                            <div class="stat-label">Avaliação Média</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-card fade-in">
+                    <h3>Dashboard do Cliente</h3>
+                    <div class="dashboard-content">
+                        <div class="dashboard-stat">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">Pedidos Ativos</div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="stat-number">15</div>
+                            <div class="stat-label">Serviços Concluídos</div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="stat-number">R$ 1.850</div>
+                            <div class="stat-label">Valor Economizado</div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Prestadores Favoritos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Gamificação e Ranking -->
+    <section class="gamification-section" id="ranking">
+        <div class="container">
+            <h2 class="section-title fade-in">Gamificação e Ranking</h2>
+            <div class="gamification-content">
+                <div class="badges-section fade-in">
+                    <h3>Conquiste Badges</h3>
+                    <div class="badges-grid">
+                        <div class="badge">
+                            <div class="badge-icon">⭐</div>
+                            <p>Primeira Avaliação</p>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon">🏆</div>
+                            <p>Top 5 Estrelas</p>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon">💼</div>
+                            <p>Profissional Ativo</p>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon">🎯</div>
+                            <p>Meta Atingida</p>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon">🤝</div>
+                            <p>Parceiro Confiável</p>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon">⚡</div>
+                            <p>Resposta Rápida</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ranking-section fade-in">
+                    <h3>Ranking Local</h3>
+                    <div class="ranking-list">
+                        <div class="ranking-item">
+                            <div class="rank-position">1º</div>
+                            <div class="rank-info">
+                                <div class="rank-name">Maria Silva</div>
+                                <div class="rank-service">Limpeza Residencial</div>
+                            </div>
+                            <div class="rank-rating">4.9⭐</div>
+                        </div>
+                        <div class="ranking-item">
+                            <div class="rank-position">2º</div>
+                            <div class="rank-info">
+                                <div class="rank-name">João Santos</div>
+                                <div class="rank-service">Encanador</div>
+                            </div>
+                            <div class="rank-rating">4.8⭐</div>
+                        </div>
+                        <div class="ranking-item">
+                            <div class="rank-position">3º</div>
+                            <div class="rank-info">
+                                <div class="rank-name">Ana Costa</div>
+                                <div class="rank-service">Jardinagem</div>
+                            </div>
+                            <div class="rank-rating">4.7⭐</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Histórias de Usuário -->
+    <section class="user-stories" id="historias">
+        <div class="container">
+            <h2 class="section-title fade-in">Histórias de Sucesso</h2>
+            <div class="stories-grid">
+                <div class="story-card fade-in">
+                    <div class="story-type">Cliente</div>
+                    <div class="story-content">
+                        <p>"Precisava de um eletricista urgente e encontrei o Carlos em 10 minutos. Serviço impecável e preço justo!"</p>
+                        <div class="story-author">- Fernanda, Empresária</div>
+                    </div>
+                </div>
+                <div class="story-card fade-in">
+                    <div class="story-type">Prestador</div>
+                    <div class="story-content">
+                        <p>"Desde que entrei na plataforma, tripled minha clientela. O sistema de avaliações me ajudou muito!"</p>
+                        <div class="story-author">- Roberto, Pintor</div>
+                    </div>
+                </div>
+                <div class="story-card fade-in">
+                    <div class="story-type">Cliente</div>
+                    <div class="story-content">
+                        <p>"Encontrei uma diarista incrível que agora faz a limpeza da minha casa semanalmente. Super recomendo!"</p>
+                        <div class="story-author">- Paula, Médica</div>
+                    </div>
+                </div>
+                <div class="story-card fade-in">
+                    <div class="story-type">Prestador</div>
+                    <div class="story-content">
+                        <p>"A plataforma me deu visibilidade que eu nunca tive. Agora tenho agenda cheia todos os meses!"</p>
+                        <div class="story-author">- Lucas, Jardineiro</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato/Cadastro -->
+    <section class="contact-section" id="contato">
+        <div class="container">
+            <h2 class="section-title fade-in">Junte-se ao Conecta+</h2>
+            <div class="contact-content">
+                <div class="contact-form fade-in">
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senha">Senha</label>
+                            <input type="password" id="senha" name="senha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo">Tipo de Usuário</label>
+                            <select id="tipo" name="tipo" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="cliente">Cliente</option>
+                                <option value="prestador">Prestador de Serviços</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="form-submit">Entrar na Plataforma</button>
+                    </form>
+                </div>
+                <div class="contact-info fade-in">
+                    <h3>Pronto para começar?</h3>
+                    <p>Junte-se a milhares de pessoas que já estão usando o Conecta+ para encontrar e oferecer serviços locais.</p>
+                    <div class="contact-benefits">
+                        <div class="benefit">✅ Cadastro gratuito</div>
+                        <div class="benefit">✅ Sem taxas de adesão</div>
+                        <div class="benefit">✅ Suporte 24/7</div>
+                        <div class="benefit">✅ Pagamento seguro</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Conecta+</h3>
+                    <p>Conectando pessoas aos melhores serviços locais</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#como-funciona">Como Funciona</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#">📘 Facebook</a>
+                        <a href="#">📷 Instagram</a>
+                        <a href="#">🐦 Twitter</a>
+                        <a href="#">💼 LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Conecta+. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modais -->
+    <!-- Modal de Autenticação -->
+    <div id="authModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Entrar no Conecta+</h3>
+                <span class="close" onclick="closeModal('authModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="auth-tab" onclick="switchAuthTab('register')">Cadastro</button>
+                </div>
+                
+                <div id="login-form" class="auth-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="login-email">E-mail</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Senha</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn-auth">Entrar</button>
+                    </form>
+                </div>
+                
+                <div id="register-form" class="auth-form" style="display: none;">
+                    <form>
+                        <div class="form-group">
+                            <label for="reg-name">Nome Completo</label>
+                            <input type="text" id="reg-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">E-mail</label>
+                            <input type="email" id="reg-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Senha</label>
+                            <input type="password" id="reg-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-type">Tipo de Usuário</label>
+                            <select id="reg-type" required>
+                                <option value="">Selecione</option>
+                                <option value="cliente">Cliente</option>
+                                <option value="prestador">Prestador</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-auth">Cadastrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Chat -->
+    <div id="chatModal" class="modal" style="display: none;">
+        <div class="modal-content chat-modal">
+            <div class="modal-header">
+                <div class="chat-header-info">
+                    <img id="chat-avatar" src="" alt="Avatar" class="chat-avatar">
+                    <div>
+                        <h3 id="chat-name">Nome do Usuário</h3>
+                        <span id="chat-status" class="chat-status">Online</span>
+                    </div>
+                </div>
+                <span class="close" onclick="closeModal('chatModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Mensagens serão inseridas aqui dinamicamente -->
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Digite sua mensagem..." onkeypress="handleChatKeyPress(event)">
+                    <button onclick="sendMessage()" class="btn-send">📤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Avaliação -->
+    <div id="reviewModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Avaliar Serviço</h3>
+                <span class="close" onclick="closeModal('reviewModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="review-provider-info">
+                    <img id="review-avatar" src="" alt="Avatar" class="review-avatar">
+                    <div>
+                        <h4 id="review-provider-name">Nome do Prestador</h4>
+                        <p id="review-service-type">Tipo de Serviço</p>
+                    </div>
+                </div>
+                
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label>Avaliação</label>
+                        <div class="star-rating">
+                            <span class="star" data-rating="1">☆</span>
+                            <span class="star" data-rating="2">☆</span>
+                            <span class="star" data-rating="3">☆</span>
+                            <span class="star" data-rating="4">☆</span>
+                            <span class="star" data-rating="5">☆</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="review-comment">Comentário (opcional)</label>
+                        <textarea id="review-comment" rows="4" placeholder="Compartilhe sua experiência..."></textarea>
+                    </div>
+                    
+                    <div class="review-quick-tags">
+                        <h4>Tags Rápidas</h4>
+                        <div class="quick-tags">
+                            <span class="tag" onclick="toggleTag(this)">Pontual</span>
+                            <span class="tag" onclick="toggleTag(this)">Educado</span>
+                            <span class="tag" onclick="toggleTag(this)">Eficiente</span>
+                            <span class="tag" onclick="toggleTag(this)">Preço Justo</span>
+                            <span class="tag" onclick="toggleTag(this)">Recomendo</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit-review">Enviar Avaliação</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Propostas -->
+    <div id="proposalsModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Propostas Recebidas</h3>
+                <span class="close" onclick="closeModal('proposalsModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="proposals-list">
+                    <div class="proposal-item">
+                        <div class="proposal-header">
+                            <img src="https://picsum.photos/60/60?random=101" alt="Prestador" class="proposal-avatar">
+                            <div class="proposal-info">
+                                <h4>Carlos Silva</h4>
+                                <p>Eletricista</p>
+                                <div class="proposal-rating">★★★★★ 4.8 (42 avaliações)</div>
+                            </div>
+                            <div class="proposal-price">R$ 80</div>
+                        </div>
+                        <div class="proposal-message">
+                            <p>"Posso resolver seu problema hoje mesmo. Tenho experiência em reparos de chuveiro e levo todas as ferramentas necessárias."</p>
+                        </div>
+                        <div class="proposal-actions">
+                            <button class="btn-accept">Aceitar</button>
+                            <button class="btn-chat" onclick="openChat('carlos-silva')">Chat</button>
+                        </div>
+                    </div>
+
+                    <div class="proposal-item">
+                        <div class="proposal-header">
+                            <img src="https://picsum.photos/60/60?random=102" alt="Prestador" class="proposal-avatar">
+                            <div class="proposal-info">
+                                <h4>Pedro Costa</h4>
+                                <p>Eletricista</p>
+                                <div class="proposal-rating">★★★★☆ 4.5 (28 avaliações)</div>
+                            </div>
+                            <div class="proposal-price">R$ 70</div>
+                        </div>
+                        <div class="proposal-message">
+                            <p>"Disponível para amanhã de manhã. Preço incluí mão de obra e resistência nova."</p>
+                        </div>
+                        <div class="proposal-actions">
+                            <button class="btn-accept">Aceitar</button>
+                            <button class="btn-chat" onclick="openChat('pedro-costa')">Chat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
